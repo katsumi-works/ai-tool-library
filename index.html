@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI TOOL LIBRARY</title>
-<meta name="claude:search" content="katsumi_worksのAIツール・Webアプリ・デジタル教材を紹介するポータルサイトのデザイン試作。カテゴリーと無料・有料で商品を絞り込み、詳細を開いて配布ページや販売ページへ進む。アイボリーとベージュにラベンダーを添えた、余白の多いナチュラルなデザイン。">
+<meta name="description" content="katsumi_worksのAIツール・Webアプリ・デジタル教材を紹介するライブラリ。無料配布の教材や、販売中のツール・講座をカテゴリーから探せます。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -82,7 +82,7 @@ nav a:hover{color:var(--lav-d)}
 .count{font-size:13px;color:var(--greige);margin:0 0 18px}
 .empty{grid-column:1/-1;text-align:center;padding:48px 20px;border:1px dashed var(--greige);border-radius:18px;font-size:14px}
 /* about */
-.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px);align-items:center}
+.about{max-width:760px}
 .about p{margin:0 0 1.2em}
 .note{font-size:13px;color:var(--greige)}
 .portrait{aspect-ratio:1;border-radius:200px 200px 18px 18px;background:var(--beige);display:grid;place-items:center;color:var(--greige);font-size:13px;text-align:center;padding:24px}
@@ -157,7 +157,6 @@ footer a:hover{opacity:1;text-decoration:underline}
 </style>
 </head>
 <body>
-<div class="pv">デザインプレビュー（非公開）｜価格・リンク・画像・プロフィール文はすべて仮です</div>
 
 <header>
  <div class="hd">
@@ -259,12 +258,10 @@ footer a:hover{opacity:1;text-decoration:underline}
 
 <section class="band beige" id="about">
  <div class="wrap about">
-  <div class="portrait">プロフィール写真<br>（準備中）</div>
   <div>
    <div class="sh" style="margin-bottom:20px"><h2>ABOUT<span>katsumi_worksについて</span></h2></div>
    <p>katsumi_worksは、日々の暮らし、子育て、仕事の中で感じた「あったらいいな」をAIで形にするものづくりの場所です。</p>
    <p>むずかしい設定や専門知識がなくても、今日から使える。そんな実用的なツールと教材を、少しずつ増やしていきます。</p>
-   <p class="note">※プロフィール文は仮の文章です。確認後に差し替えます。</p>
    <div class="cats" id="cats"></div>
   </div>
  </div>
