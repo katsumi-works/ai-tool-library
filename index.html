@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI TOOL LIBRARY</title>
+<meta name="claude:search" content="katsumi_worksのAIツール・Webアプリ・デジタル教材を紹介するポータルサイトのデザイン試作。カテゴリーと無料・有料で商品を絞り込み、詳細を開いて配布ページや販売ページへ進む。アイボリーとベージュにラベンダーを添えた、余白の多いナチュラルなデザイン。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm and grown-up: a quiet shop of useful tools
+   IDEA a small select-shop catalogue: arched window, a desk, each item on its own card
+   PICTURE an arched window over a desk with laptop, notebook, cup and a sprig of green
+   COLOUR ivory ground, beige bands, greige lines, brown ink, lavender as the one accent
+   TYPE Jost light for English names + Zen Kaku Gothic New for Japanese text
+   LAYOUT laptop: copy left, arch picture right; phone: copy, picture, then cards one per row */
+:root{color-scheme:light;--ivory:#F7F5F0;--beige:#E8E0D5;--greige:#A79A89;--brown:#514B43;--lav:#B8ACCE;--lav-d:#8E80AE;--white:#FFFDF9;--line:#DCD3C6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--ivory);color:var(--brown);font:16px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip;letter-spacing:.02em}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:500;margin:0;line-height:1.4;text-wrap:balance}
+.en{font-family:Jost,sans-serif;font-weight:300;letter-spacing:.08em}
+.wrap{max-width:1160px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}
+.pv{background:var(--brown);color:var(--ivory);font-size:13px;text-align:center;padding:6px 16px;line-height:1.6}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ivory) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,20px);max-width:1260px;margin:0 auto}
+.logo{text-decoration:none;display:flex;flex-direction:column;line-height:1.2}
+.logo b{font:400 20px/1.2 Jost,sans-serif;letter-spacing:.12em}
+.logo small{font:300 12px/1.3 Jost,sans-serif;letter-spacing:.16em;color:var(--greige)}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:14px}
+nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+nav a:hover{color:var(--lav-d)}
+.menu{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--white);color:var(--brown);cursor:pointer}
+/* first view */
+.fv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center;max-width:1160px;margin:0 auto;padding:clamp(40px,7vw,96px) max(5vw,20px) clamp(56px,8vw,112px)}
+.fv .lib{font-size:14px;color:var(--greige)}
+.fv h1{font-size:clamp(30px,4.2vw,46px);line-height:1.5;margin:14px 0 22px;letter-spacing:.06em}
+.fv p{margin:0 0 32px;max-width:30em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 28px;border-radius:999px;border:1px solid var(--brown);background:var(--brown);color:var(--ivory);text-decoration:none;font:inherit;font-size:15px;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:#3d3832}
+.btn.ghost{background:transparent;color:var(--brown)}
+.btn.ghost:hover{background:var(--beige)}
+.btn[aria-disabled=true]{background:var(--beige);border-color:var(--line);color:var(--greige);cursor:not-allowed}
+.btn:focus-visible,.chip:focus-visible,.card button:focus-visible{outline:2px solid var(--lav-d);outline-offset:3px}
+.art{aspect-ratio:560/460}
+/* section heads */
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:clamp(28px,4vw,48px)}
+.sh h2{font-size:clamp(26px,3vw,34px);font-family:Jost,sans-serif;font-weight:300;letter-spacing:.1em}
+.sh h2 span{display:block;font:500 14px/1.6 "Zen Kaku Gothic New",sans-serif;letter-spacing:.06em;color:var(--greige);margin-top:4px}
+.beige{background:var(--beige)}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(20px,2.4vw,32px)}
+.card{display:flex;flex-direction:column;background:var(--white);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.thumb{position:relative;aspect-ratio:4/3}
+.thumb svg{width:100%;height:100%}
+.tag{position:absolute;top:14px;left:14px;font:400 12px/1 Jost,sans-serif;letter-spacing:.12em;background:var(--white);padding:7px 12px;border-radius:999px}
+.soon{position:absolute;top:14px;right:14px;font-size:12px;line-height:1;background:var(--brown);color:var(--ivory);padding:7px 12px;border-radius:999px}
+.cb{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1}
+.cb h3{font-size:17px;word-break:auto-phrase}
+.cb h3 .en{display:block;font-size:20px;font-weight:400;letter-spacing:.06em}
+.cb p{margin:0;font-size:14px;line-height:1.85;flex:1}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+.price{font-size:14px;white-space:nowrap}
+.price b{font-weight:500}
+.kind{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--greige);color:var(--brown);margin-right:6px}
+.kind.free{border-color:var(--lav-d);color:var(--lav-d)}
+.card button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--brown);background:transparent;color:var(--brown);font:inherit;font-size:14px;cursor:pointer}
+.card button:hover{background:var(--brown);color:var(--ivory)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(20px,2.4vw,32px)}
+/* filters */
+.filters{display:flex;flex-direction:column;gap:14px;margin-bottom:32px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row>span{font-size:13px;color:var(--greige);width:5.5em}
+.chip{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--brown);font:400 13px/1 Jost,"Zen Kaku Gothic New",sans-serif;letter-spacing:.08em;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--brown);border-color:var(--brown);color:var(--ivory)}
+.count{font-size:13px;color:var(--greige);margin:0 0 18px}
+.empty{grid-column:1/-1;text-align:center;padding:48px 20px;border:1px dashed var(--greige);border-radius:18px;font-size:14px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px);align-items:center}
+.about p{margin:0 0 1.2em}
+.note{font-size:13px;color:var(--greige)}
+.portrait{aspect-ratio:1;border-radius:200px 200px 18px 18px;background:var(--beige);display:grid;place-items:center;color:var(--greige);font-size:13px;text-align:center;padding:24px}
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}
+.cats div{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px 12px;font-size:12px;line-height:1.6}
+.cats b{display:block;font:400 13px/1.5 Jost,sans-serif;letter-spacing:.08em;margin-bottom:4px}
+/* course */
+.course{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center;background:var(--white);border-radius:24px;padding:clamp(28px,5vw,56px);border:1px solid var(--line)}
+.course h3{font-size:clamp(22px,2.4vw,28px);margin:6px 0 12px}
+.course p{margin:0}
+/* sns */
+.sns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sns a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 12px;background:var(--white);border:1px solid var(--line);border-radius:18px;text-decoration:none;font-size:13px;text-align:center}
+.sns a:hover{border-color:var(--lav-d)}
+.sns svg{width:36px;height:36px}
+.sns b{font:400 16px/1.3 Jost,sans-serif;letter-spacing:.08em}
+/* contact */
+.ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:860px}
+.ct>div{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.ct h3{font-size:18px}
+.ct p{margin:0;font-size:14px;flex:1}
+@media(max-width:600px){.ct{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-size:14px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--brown);background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--lav);border-color:var(--lav-d)}
+textarea{min-height:140px;resize:vertical}
+.sent{background:var(--white);border:1px solid var(--lav);border-radius:12px;padding:14px 18px;font-size:14px}
+/* footer */
+footer{background:var(--brown);color:var(--ivory);padding:56px max(5vw,20px) 32px}
+.ft{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px}
+footer .logo small{color:var(--beige)}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:13px}
+footer a{text-decoration:none;opacity:.9}
+footer a:hover{opacity:1;text-decoration:underline}
+.copy{max-width:1160px;margin:40px auto 0;font:300 12px/1.6 Jost,sans-serif;letter-spacing:.1em;opacity:.7}
+/* detail sheet */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(81,75,67,.42);display:none;align-items:center;justify-content:center;padding:20px}
+.ov.on{display:flex}
+.sheet{background:var(--ivory);border-radius:22px;max-width:760px;width:100%;max-height:calc(100% - 20px);overflow:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.sheet .thumb{aspect-ratio:auto;min-height:100%}
+.sb{padding:30px 30px 28px;display:flex;flex-direction:column;gap:14px}
+.sb h3{font-size:20px}
+.sb h3 .en{display:block;font-size:26px;font-weight:400}
+.sb p{margin:0;font-size:15px}
+.sb ul{margin:0;padding-left:1.2em;font-size:14px}
+.sb dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.sb dt{color:var(--greige)}
+.sb dd{margin:0}
+.x{position:sticky;top:0;justify-self:end;margin:-14px -14px 0 0;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--white);color:var(--brown);font-size:20px;cursor:pointer}
+@media(max-width:900px){
+ .feat{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(78%,320px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-right:calc(-1*max(5vw,20px));padding-right:max(5vw,20px)}
+ .feat>*{scroll-snap-align:start}
+ .cats{grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr))}
+}
+@media(max-width:760px){
+ nav{position:absolute;top:100%;left:0;right:0;background:var(--ivory);border-bottom:1px solid var(--line);display:none}
+ nav.on{display:block}
+ nav ul{flex-direction:column;gap:0;padding:8px max(5vw,20px) 16px}
+ nav a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+ .menu{display:inline-grid;place-items:center}
+ .fv{grid-template-columns:minmax(0,1fr);padding-top:32px}
+ .fv .art{order:2;max-width:460px;margin:0 auto;width:100%}
+ .about,.course{grid-template-columns:minmax(0,1fr)}
+ .portrait{max-width:280px;margin:0 auto;width:100%}
+ .sns{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sheet{grid-template-columns:minmax(0,1fr)}
+ .sheet .thumb{aspect-ratio:16/9;min-height:0}
+ .ov{align-items:flex-end;padding:0}
+ .sheet{border-radius:22px 22px 0 0;max-height:92%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="pv">デザインプレビュー（非公開）｜価格・リンク・画像・プロフィール文はすべて仮です</div>
+
+<header>
+ <div class="hd">
+  <a class="logo" href="#top"><b>katsumi_works</b><small>AI TOOL LIBRARY</small></a>
+  <button class="menu" id="menuBtn" aria-label="メニュー" aria-expanded="false">
+   <svg width="18" height="12" viewBox="0 0 18 12"><path d="M0 1h18M0 6h18M0 11h18" stroke="currentColor" stroke-width="1.4"/></svg>
+  </button>
+  <nav id="nav"><ul>
+   <li><a href="#pickup">おすすめ</a></li>
+   <li><a href="#items">商品一覧</a></li>
+   <li><a href="#about">about</a></li>
+   <li><a href="#course">AI講座</a></li>
+   <li><a href="#contact">お問い合わせ</a></li>
+  </ul></nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="fv">
+ <div>
+  <div class="lib en">AI TOOL LIBRARY by katsumi_works</div>
+  <h1>AIでもっと、<br>暮らしと仕事を<br>心地よく。</h1>
+  <p>日々の暮らし、子育て、仕事の中で感じた「あったらいいな」をAIで形にしました。はじめての方にも使いやすい、実用的なツールと教材をお届けします。</p>
+  <div class="btns">
+   <a class="btn" href="#items">ツールを見る</a>
+   <a class="btn ghost" href="#about">katsumi_worksについて</a>
+  </div>
+ </div>
+ <svg class="art" viewBox="0 0 560 460" role="img" aria-label="アーチ窓のある机に、ノートパソコン、ノート、カップ、グリーンが置かれたイラスト">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFC6E0"/><stop offset="1" stop-color="#EEE9F2"/></linearGradient>
+   <clipPath id="arch"><path d="M150 330V170a130 130 0 0 1 260 0v160z"/></clipPath>
+  </defs>
+  <rect x="40" y="20" width="480" height="400" rx="28" fill="#E8E0D5"/>
+  <path d="M136 336V170a144 144 0 0 1 288 0v166z" fill="#FFFDF9"/>
+  <g clip-path="url(#arch)">
+   <rect x="150" y="30" width="260" height="300" fill="url(#sky)"/>
+   <circle cx="330" cy="120" r="26" fill="#FFFDF9" opacity=".85"/>
+   <path d="M150 300q60-40 120-14t140-10v60H150z" fill="#D8CFC2"/>
+   <path d="M150 316q80-26 150-8t110-8v40H150z" fill="#C7BBAB"/>
+   <path d="M280 40v290M150 185h260" stroke="#FFFDF9" stroke-width="6"/>
+  </g>
+  <rect x="40" y="330" width="480" height="18" fill="#A79A89"/>
+  <rect x="40" y="348" width="480" height="72" fill="#C9BCAB"/>
+  <path d="M40 348h480v6H40z" fill="#8F8272" opacity=".5"/>
+  <!-- plant -->
+  <path d="M96 330h44l-6-52h-32z" fill="#FFFDF9"/>
+  <path d="M96 330h44l-2-16h-40z" fill="#E8E0D5"/>
+  <g fill="#9BA88A">
+   <path d="M118 280c-4-40-26-62-48-66 10 22 20 52 48 66z"/>
+   <path d="M118 280c6-46 30-70 56-74-12 26-22 58-56 74z" fill="#B4BFA2"/>
+   <path d="M118 282c-2-30 4-62 20-84 4 30-4 60-20 84z" fill="#869575"/>
+  </g>
+  <!-- laptop -->
+  <path d="M206 236h168a10 10 0 0 1 10 10v80H196v-80a10 10 0 0 1 10-10z" fill="#514B43"/>
+  <rect x="206" y="246" width="168" height="76" rx="4" fill="#F7F5F0"/>
+  <rect x="216" y="256" width="46" height="34" rx="4" fill="#B8ACCE"/>
+  <rect x="267" y="256" width="46" height="34" rx="4" fill="#E8E0D5"/>
+  <rect x="318" y="256" width="46" height="34" rx="4" fill="#D9CFBF"/>
+  <rect x="216" y="296" width="40" height="4" rx="2" fill="#A79A89"/>
+  <rect x="267" y="296" width="34" height="4" rx="2" fill="#A79A89"/>
+  <rect x="318" y="296" width="38" height="4" rx="2" fill="#A79A89"/>
+  <rect x="216" y="306" width="28" height="3" rx="1.5" fill="#D8CFC2"/>
+  <rect x="267" y="306" width="30" height="3" rx="1.5" fill="#D8CFC2"/>
+  <rect x="318" y="306" width="24" height="3" rx="1.5" fill="#D8CFC2"/>
+  <path d="M176 326h228l-10 10H186z" fill="#3D3832"/>
+  <!-- notebook -->
+  <g transform="rotate(-8 440 318)">
+   <rect x="400" y="300" width="86" height="30" rx="3" fill="#B8ACCE"/>
+   <rect x="404" y="300" width="80" height="24" rx="2" fill="#FFFDF9"/>
+   <path d="M412 308h56M412 315h44" stroke="#D8CFC2" stroke-width="2"/>
+  </g>
+  <rect x="404" y="322" width="80" height="4" rx="2" fill="#8E80AE" transform="rotate(-18 444 324)"/>
+  <!-- cup -->
+  <path d="M456 290h40v30a14 14 0 0 1-14 14h-12a14 14 0 0 1-14-14z" fill="#FFFDF9" transform="translate(-6 -4)"/>
+  <path d="M490 294a10 10 0 0 1 0 20" fill="none" stroke="#FFFDF9" stroke-width="5" transform="translate(-6 -4)"/>
+  <path d="M460 276q-6-8 0-14M472 274q-6-8 0-14" stroke="#A79A89" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+ </svg>
+</section>
+
+<section class="band beige" id="pickup">
+ <div class="wrap">
+  <div class="sh"><h2>PICK UP<span>おすすめのツール</span></h2></div>
+  <div class="feat" id="feat"></div>
+ </div>
+</section>
+
+<section class="band" id="items">
+ <div class="wrap">
+  <div class="sh"><h2>ITEMS<span>商品一覧</span></h2></div>
+  <div class="filters">
+   <div class="row" id="catRow"><span>カテゴリー</span></div>
+   <div class="row" id="typeRow"><span>料金</span></div>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="band beige" id="about">
+ <div class="wrap about">
+  <div class="portrait">プロフィール写真<br>（準備中）</div>
+  <div>
+   <div class="sh" style="margin-bottom:20px"><h2>ABOUT<span>katsumi_worksについて</span></h2></div>
+   <p>katsumi_worksは、日々の暮らし、子育て、仕事の中で感じた「あったらいいな」をAIで形にするものづくりの場所です。</p>
+   <p>むずかしい設定や専門知識がなくても、今日から使える。そんな実用的なツールと教材を、少しずつ増やしていきます。</p>
+   <p class="note">※プロフィール文は仮の文章です。確認後に差し替えます。</p>
+   <div class="cats" id="cats"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="course">
+ <div class="wrap">
+  <div class="sh"><h2>AI COURSE<span>AI講座のご案内</span></h2></div>
+  <div class="course">
+   <div>
+    <div class="en" style="font-size:14px;color:var(--greige)">AI LEARNING</div>
+    <h3>わたしのAI仕事術</h3>
+    <p>教室・サロンなど小さな仕事に、ChatGPTとCanvaを取り入れる全5回の実践講座です。リアルかZoomを選んで、自分専用のAI秘書づくりから発信・制作まで、自分の仕事で試せます。内容・日程・料金・お申し込みは講座案内ページでご確認ください。</p>
+   </div>
+   <a class="btn" href="https://katsumi-works-ai-course.pages.dev/" target="_blank" rel="noopener">講座案内ページを見る</a>
+  </div>
+ </div>
+</section>
+
+<section class="band beige" id="sns">
+ <div class="wrap">
+  <div class="sh"><h2>FOLLOW<span>SNS・note・公式LINE</span></h2></div>
+  <div class="sns" id="snsList"></div>
+  <p class="note" style="margin-top:16px">※各アカウントのURLは確認後に設定します。</p>
+ </div>
+</section>
+
+<section class="band" id="contact">
+ <div class="wrap">
+  <div class="sh"><h2>CONTACT<span>お問い合わせ</span></h2></div>
+  <p style="margin:0 0 24px">ご質問やご相談は、書きやすい方からお気軽にどうぞ。</p>
+  <div class="ct" id="ctList"></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="ft">
+  <a class="logo" href="#top"><b>katsumi_works</b><small>AI TOOL LIBRARY</small></a>
+  <ul>
+   <li><a href="#terms" data-soon>利用規約</a></li>
+   <li><a href="#privacy" data-soon>プライバシーポリシー</a></li>
+   <li><a href="#tokushoho" data-soon>特定商取引法に基づく表記</a></li>
+   <li><a href="#contact">お問い合わせ</a></li>
+  </ul>
+ </div>
+ <p class="copy">© katsumi_works</p>
+</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+ <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+{
+/* ===== 商品データの読み込み先 =====
+   SHEET_ID：Googleスプレッドシート「AI TOOL LIBRARY 商品管理シート」のID。
+   シートを「リンクを知っている全員が閲覧可」にすると、サイトは「商品」「カテゴリー」タブから読み込みます。
+   読み込めないとき（公開前・オフラインなど）は、下の予備データ（CATEGORIES / PRODUCTS）で表示します。
+   status: public / soon / hidden / ended    type: free / paid
+   url が空のときはボタンを「準備中」として押せない状態で表示します */
+const SHEET_ID = "13eJ8z5Urw9G-250CQb0FPiNU17QSme47noQx20yAk5s";
+let CATEGORIES = [
+ {id:"EDUCATION", ja:"教育・子育て", ex:"志望理由書、学習サポート、面接対策"},
+ {id:"LIFE", ja:"暮らし", ex:"家計管理、ToDo、スケジュール管理"},
+ {id:"BUSINESS", ja:"仕事・業務効率化", ex:"講座運営、顧客管理、予約、出荷管理"},
+ {id:"SNS", ja:"情報発信", ex:"Threads自動投稿、投稿作成"},
+ {id:"AI LEARNING", ja:"AI活用", ex:"AI仕事術、プロンプト集、実践教材"}
+];
+let PRODUCTS = [
+ {id:"my-story", en:"MY STORY", name:"AI志望理由書 作成ワークシート", category:"EDUCATION", type:"free", price:"", status:"public", featured:true, order:1, icon:"sheet", color:"#C9BFDC",
+  short:"紙で考える、AIで整理する、自分の言葉で仕上げる。高校受験生と保護者のための志望理由書ワークシート。",
+  detail:"全国の高校受験生・保護者向けの無料ワークシートです。まずは紙に書き出し、AIで考えを整理し、最後は自分の言葉で仕上げます。",
+  points:["印刷用PDFワークシート","入力用Webワークシート","使い方ガイド"], button:"無料で使う", url:"https://my-story-katsumi-works.sumomocad.chatgpt.site/", version:""},
+ {id:"my-study", en:"MY STUDY", name:"親子で使える学習サポートアプリ", category:"EDUCATION", type:"paid", price:"販売準備中", status:"soon", featured:true, order:2, icon:"book", color:"#E3D7C4",
+  short:"「今日は何をする？」を決めて、紙のワークを開いて、終わったら記録する。受験勉強の毎日を、親子でいっしょに見られる学習サポートアプリです。",
+  detail:"高校受験に向けて、「今日やること」「開くワークのページ」「終わったあとの記録」をひとつにまとめた学習サポートアプリです。学校の出題傾向や対策ポイント、優先度を見ながら、その日の学習を選べます。「学習済み」と「見直し必要」は別々にチェックでき、つまずいた問題は写真メモで残せます。親子それぞれのアカウントで進み具合を共有でき、テスト結果は保護者だけが見られます。ご自身のお子さんの学校・ワークに合わせて使えるテンプレート版として、販売に向けて準備中です。",
+  points:["今日の学習とワークのページ表示","「学習済み」「見直し必要」を別管理","つまずいた問題を写真メモで保存","親子で進み具合を共有","テスト結果は保護者だけが閲覧"], button:"詳しく見る", url:"https://note.com/katsumi_works/n/n7e5f988f1d15", version:""},
+ {id:"threads-v2", en:"Threads AUTO POST", name:"Threads自動投稿システム Ver.2", category:"SNS", type:"paid", price:"", status:"public", featured:true, order:3, icon:"chat", color:"#D6CCE3",
+  short:"予約投稿、自己リプ、画像投稿、ゴースト投稿に対応。毎日の発信をラクにする自動投稿システム。",
+  detail:"Threadsへの投稿を予約して自動で届けるシステムです。価格・お申し込み・購入後のご案内は販売ページでご確認ください。",
+  points:["予約投稿","自己リプ","画像投稿","ゴースト投稿"], button:"販売ページを見る", url:"https://katsumi-works-threads.pages.dev/", version:"Ver.2"},
+ {id:"ai-shigoto", en:"AI WORK STYLE", name:"わたしのAI仕事術", category:"AI LEARNING", type:"paid", price:"", status:"public", featured:true, order:4, icon:"spark", color:"#E8DCCB",
+  short:"教室・サロンなど小さな仕事に、ChatGPTとCanvaを取り入れる全5回の実践講座。AI秘書づくりから発信・制作まで、自分の仕事で試せます。",
+  detail:"AIを仕事にどう使えばいいか迷う方に向けた、リアル・Zoomで学べる基礎講座です。全5回で、自分専用のAI秘書づくり、日程調整や連絡、ブランドづくり、Canvaでの制作、続けて使うための計画に取り組みます。各回の成果物や専用プロンプトを自分の仕事に合わせて整え、持ち帰れます。第2クールは第1回への参加が必須で、第2回以降は単発で追加できます。",
+  points:["全5回・各120分の実践講座","各回リアルかZoomを選択","自分専用AI秘書をつくる","AIとCanvaで制作","専用プロンプトを持ち帰る"], button:"講座案内を見る", url:"https://katsumi-works-ai-course.pages.dev/", version:""}
+];
+/* お問い合わせ先：URLを入れるとボタンが押せるようになります */
+const CONTACTS = [
+ {title:"お問い合わせフォーム", text:"商品のこと、使い方、お仕事のご相談など。内容を確認して、メールでお返事します。", button:"フォームを開く", url:""},
+ {title:"公式LINE", text:"ちょっとした質問や、新しいツールのお知らせを受け取りたい方はこちら。", button:"友だち追加する", url:""}
+];
+const SNS = [
+ {name:"Instagram", ja:"日々のこと"}, {name:"Threads", ja:"制作の裏側"}, {name:"note", ja:"読みもの"}, {name:"LINE", ja:"公式LINE"}
+];
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICONS = {
+ sheet:`<rect x="118" y="52" width="104" height="132" rx="6" fill="#FFFDF9"/><rect x="128" y="62" width="84" height="12" rx="3" fill="#B8ACCE"/><path d="M130 92h80M130 106h80M130 120h64M130 134h80M130 148h52" stroke="#D8CFC2" stroke-width="4" stroke-linecap="round"/><path d="M196 150l34-34 10 10-34 34-14 4z" fill="#514B43"/>`,
+ book:`<path d="M90 70q40-14 80 0v110q-40-14-80 0z" fill="#FFFDF9"/><path d="M170 70q40-14 80 0v110q-40-14-80 0z" fill="#F7F5F0"/><path d="M170 70v110" stroke="#A79A89" stroke-width="3"/><path d="M104 96q26-8 52 0M104 114q26-8 52 0M184 96q26-8 52 0M184 114q26-8 52 0" stroke="#D8CFC2" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="232" cy="156" r="18" fill="#B8ACCE"/><path d="M224 156l6 6 11-12" stroke="#FFFDF9" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+ chat:`<rect x="86" y="58" width="132" height="70" rx="18" fill="#FFFDF9"/><path d="M110 128l-6 22 26-22z" fill="#FFFDF9"/><path d="M106 84h92M106 102h64" stroke="#D8CFC2" stroke-width="5" stroke-linecap="round"/><rect x="150" y="112" width="104" height="58" rx="16" fill="#514B43"/><path d="M230 170l8 18-24-18z" fill="#514B43"/><path d="M168 134h66M168 150h42" stroke="#B8ACCE" stroke-width="5" stroke-linecap="round"/>`,
+ spark:`<circle cx="170" cy="112" r="56" fill="#FFFDF9"/><path d="M170 72l10 30 30 10-30 10-10 30-10-30-30-10 30-10z" fill="#B8ACCE"/><path d="M226 62l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#A79A89"/><rect x="120" y="178" width="100" height="8" rx="4" fill="#A79A89" opacity=".5"/>`
+};
+const thumb = p => /^https:\/\//.test(p.image||"") ? `<img src="${esc(p.image)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">` : `<svg viewBox="0 0 340 255" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="340" height="255" fill="${esc(p.color)}"/><circle cx="300" cy="230" r="90" fill="#FFFDF9" opacity=".25"/>${ICONS[p.icon]||ICONS.spark}</svg>`;
+const priceText = p => p.type === "free" ? "どなたでも" : (p.price ? `<b>${esc(p.price)}</b>` : (p.url ? "価格は案内ページで" : "価格は準備中"));
+const card = p => `<article class="card">
+ <div class="thumb">${thumb(p)}<span class="tag">${esc(p.category)}</span>${p.status==="soon"?'<span class="soon">準備中</span>':p.status==="ended"?'<span class="soon">販売終了</span>':""}</div>
+ <div class="cb">
+  <h3><span class="en">${esc(p.en)}</span>${esc(p.name)}</h3>
+  <p>${esc(p.short)}</p>
+  <div class="meta"><span class="price"><span class="kind ${p.type}">${p.type==="free"?"無料":"有料"}</span>${priceText(p)}</span><button type="button" data-id="${esc(p.id)}">詳細を見る</button></div>
+ </div>
+</article>`;
+
+const $ = id => document.getElementById(id);
+let visible = [];
+let cat = "ALL", type = "ALL";
+const chips = (rowId, list, cur, key) => {
+ const row = $(rowId);
+ row.querySelectorAll(".chip").forEach(b => b.remove());
+ row.insertAdjacentHTML("beforeend", list.map(([v,l]) => `<button type="button" class="chip" data-${key}="${esc(v)}" aria-pressed="${v===cur}">${esc(l)}</button>`).join(""));
+};
+const render = () => {
+ chips("catRow", [["ALL","ALL"], ...CATEGORIES.map(c => [c.id, c.id])], cat, "cat");
+ chips("typeRow", [["ALL","すべて"],["free","無料"],["paid","有料"]], type, "type");
+ const list = visible.filter(p => (cat==="ALL"||p.category===cat) && (type==="ALL"||p.type===type));
+ $("count").textContent = `${list.length}件の商品`;
+ $("grid").innerHTML = list.length ? list.map(card).join("") : `<div class="empty">この条件の商品は、ただいま準備中です。<br>新しいツールを少しずつ追加していきます。</div>`;
+};
+$("catRow").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (b) { cat = b.dataset.cat; render(); } });
+$("typeRow").addEventListener("click", e => { const b = e.target.closest("[data-type]"); if (b) { type = b.dataset.type; render(); } });
+
+const boot = () => {
+ visible = PRODUCTS.filter(p => p.status !== "hidden").sort((a,b) => a.order - b.order);
+ if (!CATEGORIES.some(c => c.id === cat)) cat = "ALL";
+ $("feat").innerHTML = visible.filter(p => p.featured).map(card).join("");
+ render();
+ $("cats").innerHTML = CATEGORIES.map(c => `<div><b>${esc(c.id)}</b>${esc(c.ja)}</div>`).join("");
+};
+boot();
+
+/* スプレッドシートから読み込み */
+const parseCSV = t => {
+ const rows = []; let row = [], f = "", q = false;
+ for (let i = 0; i < t.length; i++) {
+  const c = t[i];
+  if (q) { if (c === '"') { if (t[i+1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+  else if (c === '"') q = true;
+  else if (c === ",") { row.push(f); f = ""; }
+  else if (c === "\n" || c === "\r") { if (c === "\r" && t[i+1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+  else f += c;
+ }
+ if (f !== "" || row.length) { row.push(f); rows.push(row); }
+ const head = (rows.shift() || []).map(h => h.trim());
+ return rows.filter(r => r.some(v => v.trim() !== "")).map(r => Object.fromEntries(head.map((h,i) => [h, (r[i] ?? "").trim()])));
+};
+const sheetCSV = name => fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}`)
+ .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(parseCSV);
+const STATUS = {"公開中":"public","準備中":"soon","非公開":"hidden","販売終了":"ended"};
+const toProduct = r => ({
+ id: r["商品ID"], en: r["英語名"], name: r["商品名"], category: r["カテゴリー"],
+ type: r["区分"] === "無料" ? "free" : "paid", price: r["価格"], status: STATUS[r["公開状態"]] || "hidden",
+ featured: r["おすすめ"] === "する", order: Number(r["表示順"]) || 999,
+ short: r["短い紹介文"], detail: r["詳細説明"] || r["短い紹介文"],
+ points: (r["特徴（｜で区切る）"] || "").split(/[｜|]/).map(x => x.trim()).filter(Boolean),
+ button: r["ボタン名"] || "詳しく見る", url: r["販売LP URL"] || r["WebアプリURL"] || r["PDF URL"] || "",
+ image: r["画像URL"], icon: r["アイコン"] || "spark", color: /^#[0-9a-f]{3,8}$/i.test(r["テーマカラー"]) ? r["テーマカラー"] : "#E8E0D5", version: r["バージョン"]
+});
+if (SHEET_ID) {
+ Promise.all([sheetCSV("商品"), sheetCSV("カテゴリー")]).then(([items, cats]) => {
+  const list = items.map(toProduct).filter(p => p.id && p.name);
+  if (!list.length) return;
+  PRODUCTS = list;
+  const cl = cats.filter(c => c["カテゴリーID"]).sort((a,b) => (Number(a["表示順"])||99) - (Number(b["表示順"])||99))
+   .map(c => ({id: c["カテゴリーID"], ja: c["日本語名"], ex: c["例"]}));
+  if (cl.length) CATEGORIES = cl;
+  boot();
+ }).catch(() => { /* 読み込めないときは予備データのまま表示 */ });
+}
+
+const SNS_ICON = `<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="none" stroke="#A79A89"/><circle cx="18" cy="18" r="6" fill="#B8ACCE"/></svg>`;
+$("snsList").innerHTML = SNS.map(s => `<a href="#sns" data-soon>${SNS_ICON}<b>${esc(s.name)}</b>${esc(s.ja)}<span class="note">URL準備中</span></a>`).join("");
+
+/* 詳細シート */
+const ov = $("ov"); let last = null;
+const openDetail = id => {
+ const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+ const cta = p.status === "ended" ? `<span class="btn" aria-disabled="true">販売終了</span>` : p.url ? `<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.button)}</a>`
+  : `<span class="btn" aria-disabled="true">${esc(p.button)}（準備中）</span>`;
+ $("sheet").innerHTML = `<div class="thumb">${thumb(p)}<span class="tag">${esc(p.category)}</span></div>
+ <div class="sb">
+  <button class="x" type="button" id="close" aria-label="閉じる">×</button>
+  <h3 id="dTitle"><span class="en">${esc(p.en)}</span>${esc(p.name)}</h3>
+  <p>${esc(p.detail)}</p>
+  <ul>${p.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+  <dl><dt>区分</dt><dd>${p.type==="free"?"無料":"有料"}</dd><dt>価格</dt><dd>${p.type==="free"?"無料":(esc(p.price)||(p.url?"リンク先のページでご確認ください":"準備中（確認後に表示）"))}</dd><dt>提供状況</dt><dd>${{soon:"準備中",ended:"販売終了"}[p.status]||"提供中"}</dd>${p.version?`<dt>バージョン</dt><dd>${esc(p.version)}</dd>`:""}</dl>
+  <div>${cta}</div>
+  ${p.type==="paid"?'<p class="note">お支払いは各商品の販売ページで行います。このサイトでは決済しません。</p>':""}
+ </div>`;
+ last = document.activeElement; ov.classList.add("on"); $("close").focus();
+};
+const closeDetail = () => { ov.classList.remove("on"); last?.focus(); };
+document.addEventListener("click", e => {
+ const b = e.target.closest(".card button[data-id]"); if (b) openDetail(b.dataset.id);
+ if (e.target.id === "close" || e.target === ov) closeDetail();
+ const s = e.target.closest("[data-soon]"); if (s) e.preventDefault();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && ov.classList.contains("on")) closeDetail(); });
+
+/* メニュー・フォーム */
+$("menuBtn").addEventListener("click", () => { const on = $("nav").classList.toggle("on"); $("menuBtn").setAttribute("aria-expanded", on); });
+$("nav").addEventListener("click", e => { if (e.target.closest("a")) { $("nav").classList.remove("on"); $("menuBtn").setAttribute("aria-expanded", false); } });
+$("ctList").innerHTML = CONTACTS.map(c => `<div><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>${c.url
+ ? `<a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.button)}</a>`
+ : `<span class="btn" aria-disabled="true">${esc(c.button)}（準備中）</span>`}</div>`).join("");
+}
+</script>
+</body>
+</html>
