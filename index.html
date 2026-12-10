@@ -131,7 +131,7 @@ footer a:hover{opacity:1;text-decoration:underline}
 .ov.on{display:flex}
 .sheet{background:var(--ivory);border-radius:22px;max-width:760px;width:100%;max-height:calc(100% - 20px);overflow:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
 .sheet .thumb{aspect-ratio:auto;min-height:100%}
-.sb{padding:30px 30px 28px;display:flex;flex-direction:column;gap:14px}
+.sb{position:relative;z-index:1;background:var(--ivory);padding:30px 30px 28px;display:flex;flex-direction:column;gap:14px}
 .sb h3{font-size:20px}
 .sb h3 .en{display:block;font-size:26px;font-weight:400}
 .sb p{margin:0;font-size:15px}
@@ -156,8 +156,8 @@ footer a:hover{opacity:1;text-decoration:underline}
  .about,.course{grid-template-columns:minmax(0,1fr)}
  .portrait{max-width:280px;margin:0 auto;width:100%}
  .sns{grid-template-columns:repeat(2,minmax(0,1fr))}
- .sheet{grid-template-columns:minmax(0,1fr)}
- .sheet .thumb{aspect-ratio:16/9;min-height:0}
+ .sheet{display:flex;flex-direction:column}
+ .sheet .thumb{flex:none;aspect-ratio:auto;min-height:0;height:56vw;max-height:260px}
  .ov{align-items:flex-end;padding:0}
  .sheet{border-radius:22px 22px 0 0;max-height:92%}
 }
