@@ -355,10 +355,10 @@ let PRODUCTS = [
 /* お問い合わせ先：URLを入れるとボタンが押せるようになります */
 const CONTACTS = [
  {title:"お問い合わせフォーム", text:"商品のこと、使い方、お仕事のご相談など。内容を確認して、メールでお返事します。", button:"フォームを開く", url:""},
- {title:"公式LINE", text:"ちょっとした質問や、新しいツールのお知らせを受け取りたい方はこちら。", button:"友だち追加する", url:""}
+ {title:"公式LINE", text:"ちょっとした質問や、新しいツールのお知らせを受け取りたい方はこちら。", button:"友だち追加する", url:"https://lin.ee/QRRTMb5"}
 ];
 const SNS = [
- {name:"Instagram", ja:"日々のこと"}, {name:"Threads", ja:"制作の裏側"}, {name:"note", ja:"読みもの"}, {name:"LINE", ja:"公式LINE"}
+ {name:"Instagram", ja:"日々のこと"}, {name:"Threads", ja:"制作の裏側"}, {name:"note", ja:"読みもの"}, {name:"LINE", ja:"公式LINE", url:"https://lin.ee/QRRTMb5"}
 ];
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -446,7 +446,7 @@ if (SHEET_ID) {
 }
 
 const SNS_ICON = `<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="none" stroke="#A79A89"/><circle cx="18" cy="18" r="6" fill="#B8ACCE"/></svg>`;
-$("snsList").innerHTML = SNS.map(s => `<a href="#sns" data-soon>${SNS_ICON}<b>${esc(s.name)}</b>${esc(s.ja)}<span class="note">URL準備中</span></a>`).join("");
+$("snsList").innerHTML = SNS.map(s => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${SNS_ICON}<b>${esc(s.name)}</b>${esc(s.ja)}</a>` : `<a href="#sns" data-soon>${SNS_ICON}<b>${esc(s.name)}</b>${esc(s.ja)}<span class="note">URL準備中</span></a>`).join("");
 
 /* 詳細シート */
 const ov = $("ov"); let last = null;
