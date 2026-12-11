@@ -284,12 +284,13 @@ footer a:hover{opacity:1;text-decoration:underline}
    url が空のときはボタンを「準備中」として押せない状態で表示します */
 const SHEET_ID = "13eJ8z5Urw9G-250CQb0FPiNU17QSme47noQx20yAk5s";
 let CATEGORIES = [
- {id:"EDUCATION", ja:"教育・子育て", ex:"志望理由書、学習サポート、面接対策"},
- {id:"LIFE", ja:"暮らし", ex:"家計管理、ToDo、スケジュール管理"},
- {id:"BUSINESS", ja:"仕事・業務効率化", ex:"講座運営、顧客管理、予約、出荷管理"},
- {id:"SNS", ja:"情報発信", ex:"Threads自動投稿、投稿作成"},
- {id:"AI LEARNING", ja:"AI活用", ex:"AI仕事術、プロンプト集、実践教材"}
+ {id:"EDUCATION", color:"#CFC2EA", ja:"教育・子育て", ex:"志望理由書、学習サポート、面接対策"},
+ {id:"LIFE", color:"#CFE3C2", ja:"暮らし", ex:"家計管理、ToDo、スケジュール管理"},
+ {id:"BUSINESS", color:"#F0D3A8", ja:"仕事・業務効率化", ex:"講座運営、顧客管理、予約、出荷管理"},
+ {id:"SNS", color:"#F2C6D3", ja:"情報発信", ex:"Threads自動投稿、投稿作成"},
+ {id:"AI LEARNING", color:"#BFDCE8", ja:"AI活用", ex:"AI仕事術、プロンプト集、実践教材"}
 ];
+const tagStyle = id => { const c = (CATEGORIES.find(x => x.id === id)||{}).color; return c ? ` style="background:${c}"` : ""; };
 let PRODUCTS = [
  {id:"my-story", image:"https://katsumi-works.github.io/ai-tool-library/assets/products/my-story.webp?v=2", en:"MY STORY", name:"推薦の志望理由書 作成ワークシート", category:"EDUCATION", type:"free", price:"", status:"public", featured:true, order:1, icon:"sheet", color:"#C9BFDC",
   short:"紙で考える、AIで整理する、自分の言葉で仕上げる。高校受験生と保護者のための志望理由書ワークシート。",
@@ -327,7 +328,7 @@ const ICONS = {
 const thumb = p => /^https:\/\//.test(p.image||"") ? `<img src="${esc(p.image)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">` : `<svg viewBox="0 0 340 255" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="340" height="255" fill="${esc(p.color)}"/><circle cx="300" cy="230" r="90" fill="#FFFDF9" opacity=".25"/>${ICONS[p.icon]||ICONS.spark}</svg>`;
 const priceText = p => p.type === "free" ? "どなたでも" : (p.price ? `<b>${esc(p.price)}</b>` : (p.url ? "価格は案内ページで" : "価格は準備中"));
 const card = p => `<article class="card">
- <div class="thumb">${thumb(p)}<span class="tag">${esc(p.category)}</span>${p.status==="soon"?'<span class="soon">準備中</span>':p.status==="ended"?'<span class="soon">販売終了</span>':""}</div>
+ <div class="thumb">${thumb(p)}<span class="tag"${tagStyle(p.category)}>${esc(p.category)}</span>${p.status==="soon"?'<span class="soon">準備中</span>':p.status==="ended"?'<span class="soon">販売終了</span>':""}</div>
  <div class="cb">
   <h3><span class="en">${esc(p.en)}</span>${esc(p.name)}</h3>
   <p>${esc(p.short)}</p>
@@ -395,7 +396,7 @@ if (SHEET_ID) {
   if (!list.length) return;
   PRODUCTS = list;
   const cl = cats.filter(c => c["カテゴリーID"]).sort((a,b) => (Number(a["表示順"])||99) - (Number(b["表示順"])||99))
-   .map(c => ({id: c["カテゴリーID"], ja: c["日本語名"], ex: c["例"]}));
+   .map(c => ({id: c["カテゴリーID"], ja: c["日本語名"], ex: c["例"], color: /^#[0-9a-f]{3,8}$/i.test(c["タグの色"]||"") ? c["タグの色"] : (CATEGORIES.find(x => x.id === c["カテゴリーID"])||{}).color}));
   if (cl.length) CATEGORIES = cl;
   boot();
  }).catch(() => { /* 読み込めないときは予備データのまま表示 */ });
@@ -410,7 +411,7 @@ const openDetail = id => {
  const p = PRODUCTS.find(x => x.id === id); if (!p) return;
  const cta = p.status === "ended" ? `<span class="btn" aria-disabled="true">販売終了</span>` : p.url ? `<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.button)}</a>`
   : `<span class="btn" aria-disabled="true">${esc(p.button)}（準備中）</span>`;
- $("sheet").innerHTML = `<div class="thumb">${thumb(p)}<span class="tag">${esc(p.category)}</span></div>
+ $("sheet").innerHTML = `<div class="thumb">${thumb(p)}<span class="tag"${tagStyle(p.category)}>${esc(p.category)}</span></div>
  <div class="sb">
   <button class="x" type="button" id="close" aria-label="閉じる">×</button>
   <h3 id="dTitle"><span class="en">${esc(p.en)}</span>${esc(p.name)}</h3>
