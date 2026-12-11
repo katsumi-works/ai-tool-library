@@ -61,7 +61,7 @@ nav a:hover{color:var(--lav-d)}
 .sh h2 span{display:block;font:500 14px/1.6 "Zen Kaku Gothic New",sans-serif;letter-spacing:.06em;color:var(--greige);margin-top:4px}
 .beige{background:var(--beige)}
 /* cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(20px,2.4vw,32px)}
+.grid{display:grid;grid-auto-rows:1fr;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(20px,2.4vw,32px)}
 .card{display:flex;flex-direction:column;background:var(--white);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
 .thumb{position:relative;aspect-ratio:4/3;overflow:hidden}
 .thumb>img{position:absolute;inset:0}
@@ -69,8 +69,11 @@ nav a:hover{color:var(--lav-d)}
 .tag{position:absolute;top:14px;left:14px;font:400 12px/1 Jost,sans-serif;letter-spacing:.12em;background:var(--white);padding:7px 12px;border-radius:999px}
 .soon{position:absolute;top:14px;right:14px;font-size:12px;line-height:1;background:var(--brown);color:var(--ivory);padding:7px 12px;border-radius:999px}
 .cb{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1}
-.cb h3{font-size:17px;word-break:auto-phrase}
-.cb h3 .en{display:block;font-size:20px;font-weight:400;letter-spacing:.06em}
+.cb h3{word-break:auto-phrase}
+.cb h3 .ttl,.sb h3 .ttl{display:block;font-size:22px;font-weight:500;line-height:1.4;letter-spacing:.03em}
+.cb h3 .ttl.en,.sb h3 .ttl.en{letter-spacing:.05em}
+.sb h3 .ttl{font-size:25px}
+.cb h3 .ja,.sb h3 .ja{display:block;font-size:15px;font-weight:500;line-height:1.6;margin-top:4px}
 .cb p{margin:0;font-size:14px;line-height:1.85;flex:1}
 .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
 .price{font-size:14px;white-space:nowrap}
@@ -79,7 +82,7 @@ nav a:hover{color:var(--lav-d)}
 .kind.free{border-color:var(--lav-d);color:var(--lav-d)}
 .card button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--brown);background:transparent;color:var(--brown);font:inherit;font-size:14px;cursor:pointer}
 .card button:hover{background:var(--brown);color:var(--ivory)}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(20px,2.4vw,32px)}
+.feat{display:grid;grid-auto-rows:1fr;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(20px,2.4vw,32px)}
 /* filters */
 .filters{display:flex;flex-direction:column;gap:14px;margin-bottom:32px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -134,7 +137,7 @@ footer a:hover{opacity:1;text-decoration:underline}
 .sheet{background:var(--ivory);border-radius:22px;max-width:760px;width:100%;max-height:calc(100% - 20px);overflow:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
 .sheet .thumb{aspect-ratio:auto;min-height:100%}
 .sb{position:relative;z-index:1;background:var(--ivory);padding:30px 30px 28px;display:flex;flex-direction:column;gap:14px}
-.sb h3{font-size:20px}
+.sb h3{font-size:20px;word-break:auto-phrase}
 .sb h3 .en{display:block;font-size:26px;font-weight:400}
 .sb p{margin:0;font-size:15px}
 .sb ul{margin:0;padding-left:1.2em;font-size:14px}
@@ -300,19 +303,19 @@ let CATEGORIES = [
 const tagStyle = id => { const c = (CATEGORIES.find(x => x.id === id)||{}).color; return c ? ` style="background:${c}"` : ""; };
 let PRODUCTS = [
  {id:"my-story", image:"https://katsumi-works.github.io/ai-tool-library/assets/products/my-story.webp?v=2", en:"MY STORY", name:"推薦の志望理由書 作成ワークシート", category:"EDUCATION", type:"free", price:"", status:"public", featured:true, order:1, icon:"sheet", color:"#C9BFDC",
-  short:"紙で考える、AIで整理する、自分の言葉で仕上げる。高校受験生と保護者のための志望理由書ワークシート。",
+  short:"高校受験生と保護者のための志望理由書作成ワークシート。紙で考え、AIで整理し、自分の言葉で仕上げる。自分らしい志望理由書づくりをサポートします。",
   detail:"全国の高校受験生・保護者向けの無料ワークシートです。まずは紙に書き出し、AIで考えを整理し、最後は自分の言葉で仕上げます。",
   points:["印刷用PDFワークシート","入力用Webワークシート","使い方ガイド"], button:"無料で使う", url:"https://my-story-katsumi-works.sumomocad.chatgpt.site/", version:""},
  {id:"my-study", image:"https://katsumi-works.github.io/ai-tool-library/assets/products/my-study.webp?v=2", en:"MY STUDY", name:"親子で使える学習サポートアプリ", category:"EDUCATION", type:"paid", price:"販売準備中", status:"soon", featured:true, order:2, icon:"book", color:"#E3D7C4",
-  short:"「今日は何をする？」を決めて、紙のワークを開いて、終わったら記録する。受験勉強の毎日を、親子でいっしょに見られる学習サポートアプリです。",
+  short:"受験生と保護者のための学習サポートアプリ。今日やることを決め、紙のワークで勉強し、終わったら記録する。毎日の学習を親子で見える化できます。",
   detail:"高校受験に向けて、「今日やること」「開くワークのページ」「終わったあとの記録」をひとつにまとめた学習サポートアプリです。学校の出題傾向や対策ポイント、優先度を見ながら、その日の学習を選べます。「学習済み」と「見直し必要」は別々にチェックでき、つまずいた問題は写真メモで残せます。親子それぞれのアカウントで進み具合を共有でき、テスト結果は保護者だけが見られます。ご自身のお子さんの学校・ワークに合わせて使えるテンプレート版として、販売に向けて準備中です。",
   points:["今日の学習とワークのページ表示","「学習済み」「見直し必要」を別管理","つまずいた問題を写真メモで保存","親子で進み具合を共有","テスト結果は保護者だけが閲覧"], button:"詳しく見る", url:"https://note.com/katsumi_works/n/n7e5f988f1d15", version:""},
- {id:"threads-v2", image:"https://katsumi-works.github.io/ai-tool-library/assets/products/threads-v2.webp?v=2", en:"Threads AUTO POST", name:"Threads自動投稿システム Ver.2", category:"SNS", type:"paid", price:"", status:"public", featured:true, order:3, icon:"chat", color:"#D6CCE3",
-  short:"予約投稿、自己リプ、画像投稿、ゴースト投稿に対応。毎日の発信をラクにする自動投稿システム。",
+ {id:"threads-v2", image:"https://katsumi-works.github.io/ai-tool-library/assets/products/threads-v2.webp?v=2", en:"", name:"Threads自動投稿システム Ver.2", category:"SNS", type:"paid", price:"", status:"public", featured:true, order:3, icon:"chat", color:"#D6CCE3",
+  short:"毎日のSNS発信を効率化したい方のための自動投稿システム。予約投稿・自己リプ・画像投稿・ゴースト投稿に対応。発信の負担を減らし、継続的なSNS運用をサポートします。",
   detail:"Threadsへの投稿を予約して自動で届けるシステムです。価格・お申し込み・購入後のご案内は販売ページでご確認ください。",
   points:["予約投稿","自己リプ","画像投稿","ゴースト投稿"], button:"販売ページを見る", url:"https://katsumi-works-threads.pages.dev/", version:"Ver.2"},
- {id:"ai-shigoto", image:"https://katsumi-works.github.io/ai-tool-library/assets/products/ai-shigoto.webp?v=2", en:"AI WORK STYLE", name:"わたしのAI仕事術", category:"AI LEARNING", type:"paid", price:"", status:"public", featured:true, order:4, icon:"spark", color:"#E8DCCB",
-  short:"教室・サロンなど小さな仕事に、ChatGPTとCanvaを取り入れる全5回の実践講座。AI秘書づくりから発信・制作まで、自分の仕事で試せます。",
+ {id:"ai-shigoto", image:"https://katsumi-works.github.io/ai-tool-library/assets/products/ai-shigoto.webp?v=2", en:"", name:"わたしのAI仕事術", category:"AI LEARNING", type:"paid", price:"", status:"public", featured:true, order:4, icon:"spark", color:"#E8DCCB",
+  short:"教室・サロン・小さな事業のための、全5回のAI実践講座。AI秘書づくりから、毎日の仕事の効率化、ブランドづくり・発信・制作まで、自分の仕事に活かしながら学べます。",
   detail:"AIを仕事にどう使えばいいか迷う方に向けた、リアル・Zoomで学べる基礎講座です。全5回で、自分専用のAI秘書づくり、日程調整や連絡、ブランドづくり、Canvaでの制作、続けて使うための計画に取り組みます。各回の成果物や専用プロンプトを自分の仕事に合わせて整え、持ち帰れます。第2クールは第1回への参加が必須で、第2回以降は単発で追加できます。",
   points:["全5回・各120分の実践講座","各回リアルかZoomを選択","自分専用AI秘書をつくる","AIとCanvaで制作","専用プロンプトを持ち帰る"], button:"講座案内を見る", url:"https://katsumi-works-ai-course.pages.dev/", version:""}
 ];
@@ -334,10 +337,11 @@ const ICONS = {
 };
 const thumb = p => /^https:\/\//.test(p.image||"") ? `<img src="${esc(p.image)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">` : `<svg viewBox="0 0 340 255" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="340" height="255" fill="${esc(p.color)}"/><circle cx="300" cy="230" r="90" fill="#FFFDF9" opacity=".25"/>${ICONS[p.icon]||ICONS.spark}</svg>`;
 const priceText = p => p.type === "free" ? "どなたでも" : (p.price ? `<b>${esc(p.price)}</b>` : (p.url ? "価格は案内ページで" : "価格は準備中"));
+const titleHTML = p => p.en ? `<span class="ttl en">${esc(p.en)}</span><span class="ja">${esc(p.name)}</span>` : `<span class="ttl">${esc(p.name)}</span>`;
 const card = p => `<article class="card">
  <div class="thumb">${thumb(p)}<span class="tag"${tagStyle(p.category)}>${esc(p.category)}</span>${p.status==="soon"?'<span class="soon">準備中</span>':p.status==="ended"?'<span class="soon">販売終了</span>':""}</div>
  <div class="cb">
-  <h3><span class="en">${esc(p.en)}</span>${esc(p.name)}</h3>
+  <h3>${titleHTML(p)}</h3>
   <p>${esc(p.short)}</p>
   <div class="meta"><span class="price"><span class="kind ${p.type}">${p.type==="free"?"無料":"有料"}</span>${priceText(p)}</span><button type="button" data-id="${esc(p.id)}">詳細を見る</button></div>
  </div>
@@ -421,7 +425,7 @@ const openDetail = id => {
  $("sheet").innerHTML = `<div class="thumb">${thumb(p)}<span class="tag"${tagStyle(p.category)}>${esc(p.category)}</span></div>
  <div class="sb">
   <button class="x" type="button" id="close" aria-label="閉じる">×</button>
-  <h3 id="dTitle"><span class="en">${esc(p.en)}</span>${esc(p.name)}</h3>
+  <h3 id="dTitle">${titleHTML(p)}</h3>
   <p>${esc(p.detail)}</p>
   <ul>${p.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
   <dl><dt>区分</dt><dd>${p.type==="free"?"無料":"有料"}</dd><dt>価格</dt><dd>${p.type==="free"?"無料":(esc(p.price)||(p.url?"リンク先のページでご確認ください":"準備中（確認後に表示）"))}</dd><dt>提供状況</dt><dd>${{soon:"準備中",ended:"販売終了"}[p.status]||"提供中"}</dd>${p.version?`<dt>バージョン</dt><dd>${esc(p.version)}</dd>`:""}</dl>
