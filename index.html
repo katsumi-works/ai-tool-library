@@ -140,6 +140,7 @@ footer a:hover{opacity:1;text-decoration:underline}
 .sb h3{font-size:20px;word-break:auto-phrase}
 .sb h3 .en{display:block;font-size:26px;font-weight:400}
 .sb p{margin:0;font-size:15px}
+.sb .dtx{white-space:pre-line}
 .sb ul{margin:0;padding-left:1.2em;font-size:14px}
 .sb dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:13px;border-top:1px solid var(--line);padding-top:14px}
 .sb dt{color:var(--greige)}
@@ -298,7 +299,8 @@ let CATEGORIES = [
  {id:"LIFE", color:"#CFE3C2", ja:"暮らし", ex:"家計管理、ToDo、スケジュール管理"},
  {id:"BUSINESS", color:"#F0D3A8", ja:"仕事・業務効率化", ex:"講座運営、顧客管理、予約、出荷管理"},
  {id:"SNS", color:"#F2C6D3", ja:"情報発信", ex:"Threads自動投稿、投稿作成"},
- {id:"AI LEARNING", color:"#BFDCE8", ja:"AI活用", ex:"AI仕事術、プロンプト集、実践教材"}
+ {id:"AI LEARNING", color:"#BFDCE8", ja:"AI活用", ex:"AI仕事術、プロンプト集、実践教材"},
+ {id:"MY MONEY", color:"#F1E2A8", ja:"お金・確定申告", ex:"経費整理、確定申告の準備"}
 ];
 const tagStyle = id => { const c = (CATEGORIES.find(x => x.id === id)||{}).color; return c ? ` style="background:${c}"` : ""; };
 let PRODUCTS = [
@@ -317,7 +319,12 @@ let PRODUCTS = [
  {id:"ai-shigoto", image:"https://katsumi-works.github.io/ai-tool-library/assets/products/ai-shigoto.webp?v=2", en:"", name:"わたしのAI仕事術", category:"AI LEARNING", type:"paid", price:"", status:"public", featured:true, order:4, icon:"spark", color:"#E8DCCB",
   short:"教室・サロン・小さな事業のための、全5回のAI実践講座。AI秘書づくりから、毎日の仕事の効率化、ブランドづくり・発信・制作まで、自分の仕事に活かしながら学べます。",
   detail:"AIを仕事にどう使えばいいか迷う方に向けた、リアル・Zoomで学べる基礎講座です。全5回で、自分専用のAI秘書づくり、日程調整や連絡、ブランドづくり、Canvaでの制作、続けて使うための計画に取り組みます。各回の成果物や専用プロンプトを自分の仕事に合わせて整え、持ち帰れます。第2クールは第1回への参加が必須で、第2回以降は単発で追加できます。",
-  points:["全5回・各120分の実践講座","各回リアルかZoomを選択","自分専用AI秘書をつくる","AIとCanvaで制作","専用プロンプトを持ち帰る"], button:"講座案内を見る", url:"https://katsumi-works-ai-course.pages.dev/", version:""}
+  points:["全5回・各120分の実践講座","各回リアルかZoomを選択","自分専用AI秘書をつくる","AIとCanvaで制作","専用プロンプトを持ち帰る"], button:"講座案内を見る", url:"https://katsumi-works-ai-course.pages.dev/", version:""},
+ {id:"my-money-starter", en:"", name:"レシートの山、まず10分。経費仕分けスターター", category:"MY MONEY", type:"free", price:"", status:"public", featured:true, order:5, icon:"sheet", color:"#F1E6C8",
+  short:"確定申告の前に、まずレシート整理から。業種に合わせた勘定科目が出る経費台帳シートと、チェックリスト、AIプロンプト3本の無料セットです。",
+  pick:"申告前に、まず10分。レシート整理の無料スターターを置きました。",
+  detail:"確定申告の時期が近づくと、気になるのがレシートの山。\n「会計ソフトに入れる前に、まず何から手をつけたらいいか分からない」\nそんなひとり仕事の方のために、最初の10分で始められる無料スターターを作りました。\n\nシートの上部で自分の業種を選ぶと、勘定科目の候補がその業種向けに切り替わります。講師・教室、ハンドメイド・物販、サロン・美容、飲食・食品販売、コンサル・フリーランス、農業・食品加工に対応しています。\n\n【中身】\n・経費台帳ミニ（Googleスプレッドシート／業種別・勘定科目／申告前チェックリスト）\n・申告前チェックリスト抜粋PDF（4週間ロードマップ付き）\n・AI秘書プロンプト3本（レシート仕分け相談／勘定科目の候補比べ／税理士・税務署への質問文）\n\n【こんな方へ】\n・領収書を後回しにして、申告前に慌てがちな方\n・会計ソフトが苦手で、まず数字を整えるところから始めたい方\n・AI秘書に経理整理を手伝ってもらいたい方\n\n【受け取り方】\n公式LINEで「確定申告」と送ってください。無料でお渡しします。\n\n【ご注意】\nこのスターターは、記録と準備を助ける道具です。税務助言や申告書の作成は含まれません。最終的な判断は、ご本人・税務署・税理士へご確認ください。",
+  points:[], button:"公式LINEで無料で受け取る", url:"https://lin.ee/QRRTMb5", version:""}
 ];
 /* お問い合わせ先：URLを入れるとボタンが押せるようになります */
 const CONTACTS = [
@@ -338,11 +345,11 @@ const ICONS = {
 const thumb = p => /^https:\/\//.test(p.image||"") ? `<img src="${esc(p.image)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">` : `<svg viewBox="0 0 340 255" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="340" height="255" fill="${esc(p.color)}"/><circle cx="300" cy="230" r="90" fill="#FFFDF9" opacity=".25"/>${ICONS[p.icon]||ICONS.spark}</svg>`;
 const priceText = p => p.type === "free" ? "どなたでも" : (p.price ? `<b>${esc(p.price)}</b>` : (p.url ? "価格は案内ページで" : "価格は準備中"));
 const titleHTML = p => p.en ? `<span class="ttl en">${esc(p.en)}</span><span class="ja">${esc(p.name)}</span>` : `<span class="ttl">${esc(p.name)}</span>`;
-const card = p => `<article class="card">
+const card = (p, pick) => `<article class="card">
  <div class="thumb">${thumb(p)}<span class="tag"${tagStyle(p.category)}>${esc(p.category)}</span>${p.status==="soon"?'<span class="soon">準備中</span>':p.status==="ended"?'<span class="soon">販売終了</span>':""}</div>
  <div class="cb">
   <h3>${titleHTML(p)}</h3>
-  <p>${esc(p.short)}</p>
+  <p>${esc(pick && p.pick ? p.pick : p.short)}</p>
   <div class="meta"><span class="price"><span class="kind ${p.type}">${p.type==="free"?"無料":"有料"}</span>${priceText(p)}</span><button type="button" data-id="${esc(p.id)}">詳細を見る</button></div>
  </div>
 </article>`;
@@ -360,7 +367,7 @@ const render = () => {
  chips("typeRow", [["ALL","すべて"],["free","無料"],["paid","有料"]], type, "type");
  const list = visible.filter(p => (cat==="ALL"||p.category===cat) && (type==="ALL"||p.type===type));
  $("count").textContent = `${list.length}件の商品`;
- $("grid").innerHTML = list.length ? list.map(card).join("") : `<div class="empty">この条件の商品は、ただいま準備中です。<br>新しいツールを少しずつ追加していきます。</div>`;
+ $("grid").innerHTML = list.length ? list.map(p => card(p)).join("") : `<div class="empty">この条件の商品は、ただいま準備中です。<br>新しいツールを少しずつ追加していきます。</div>`;
 };
 $("catRow").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (b) { cat = b.dataset.cat; render(); } });
 $("typeRow").addEventListener("click", e => { const b = e.target.closest("[data-type]"); if (b) { type = b.dataset.type; render(); } });
@@ -368,7 +375,7 @@ $("typeRow").addEventListener("click", e => { const b = e.target.closest("[data-
 const boot = () => {
  visible = PRODUCTS.filter(p => p.status !== "hidden").sort((a,b) => a.order - b.order);
  if (!CATEGORIES.some(c => c.id === cat)) cat = "ALL";
- $("feat").innerHTML = visible.filter(p => p.featured).map(card).join("");
+ $("feat").innerHTML = visible.filter(p => p.featured).map(p => card(p, true)).join("");
  render();
  $("cats").innerHTML = CATEGORIES.map(c => `<div><b>${esc(c.id)}</b>${esc(c.ja)}</div>`).join("");
 };
@@ -396,7 +403,7 @@ const toProduct = r => ({
  id: r["商品ID"], en: r["英語名"], name: r["商品名"], category: r["カテゴリー"],
  type: r["区分"] === "無料" ? "free" : "paid", price: r["価格"], status: STATUS[r["公開状態"]] || "hidden",
  featured: r["おすすめ"] === "する", order: Number(r["表示順"]) || 999,
- short: r["短い紹介文"], detail: r["詳細説明"] || r["短い紹介文"],
+ short: r["短い紹介文"], pick: r["PICK UP用の短文"] || "", detail: r["詳細説明"] || r["短い紹介文"],
  points: (r["特徴（｜で区切る）"] || "").split(/[｜|]/).map(x => x.trim()).filter(Boolean),
  button: r["ボタン名"] || "詳しく見る", url: r["販売LP URL"] || r["WebアプリURL"] || r["PDF URL"] || "",
  image: r["画像URL"], icon: r["アイコン"] || "spark", color: /^#[0-9a-f]{3,8}$/i.test(r["テーマカラー"]) ? r["テーマカラー"] : "#E8E0D5", version: r["バージョン"]
@@ -426,8 +433,8 @@ const openDetail = id => {
  <div class="sb">
   <button class="x" type="button" id="close" aria-label="閉じる">×</button>
   <h3 id="dTitle">${titleHTML(p)}</h3>
-  <p>${esc(p.detail)}</p>
-  <ul>${p.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+  <p class="dtx">${esc(p.detail)}</p>
+  ${p.points.length ? `<ul>${p.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
   <dl><dt>区分</dt><dd>${p.type==="free"?"無料":"有料"}</dd><dt>価格</dt><dd>${p.type==="free"?"無料":(esc(p.price)||(p.url?"リンク先のページでご確認ください":"準備中（確認後に表示）"))}</dd><dt>提供状況</dt><dd>${{soon:"準備中",ended:"販売終了"}[p.status]||"提供中"}</dd>${p.version?`<dt>バージョン</dt><dd>${esc(p.version)}</dd>`:""}</dl>
   <div>${cta}</div>
   ${p.type==="paid"?'<p class="note">お支払いは各商品の販売ページで行います。このサイトでは決済しません。</p>':""}
